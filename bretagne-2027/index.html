@@ -3873,6 +3873,13 @@
                     const pk = (v.parking && v.parking.name) ? v.parking.name : (det.parking || '');
                     return `<li><strong>${v.name}</strong>${pk ? ` <span class="text-slate-500">(${pk})</span>` : ''}</li>`;
                 }).join('');
+                const tideInfo = (typeof TIDE_PORTS_BY_DAY !== 'undefined') ? TIDE_PORTS_BY_DAY[d.day] : null;
+                const tideBadgeHtml = (tideInfo && tideInfo.coeff)
+                    ? `<span class="inline-block text-[8px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200 ml-1">🌊 Coeff. ${tideInfo.coeff}</span>`
+                    : '';
+                const tideLineHtml = tideInfo
+                    ? `<div class="mt-1 pt-1 border-t border-amber-200/80 text-[8.5px] text-teal-900 leading-tight"><strong>Marées (${tideInfo.port}) :</strong> ${tideInfo.coeff ? `coeff. ${tideInfo.coeff}` : ''}${(tideInfo.events && tideInfo.events.length) ? ' • ' + tideInfo.events.map(ev => `${ev.type} ${ev.time}`).join(' • ') : ''}</div>`
+                    : '';
                 const ideasHtml = (d.suggestions || []).map(idea => `<li>${idea}</li>`).join('');
                 const hotelStripHtml = '';
 
@@ -3890,7 +3897,7 @@
                                 </div>
                                 <div class="text-right shrink-0 space-y-0.5">
                                     <div class="text-[10px] font-bold text-slate-800">${d.distance} • ${d.time}</div>
-                                    ${d.interchangeable ? `<span class="inline-block text-[8px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Interchangeable</span>` : ''}
+                                    <div>${d.interchangeable ? `<span class="inline-block text-[8px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Interchangeable</span>` : ''}${tideBadgeHtml}</div>
                                 </div>
                             </div>
 
@@ -3926,6 +3933,7 @@
                                 <div class="rounded-xl border border-amber-200 bg-amber-50/75 p-2">
                                     <p class="text-[8.5px] font-extrabold uppercase tracking-wider text-amber-800 mb-1">Idées & Conseils</p>
                                     <ul class="list-disc list-inside space-y-0.5 text-[9px] leading-tight text-slate-700">${ideasHtml}</ul>
+                                    ${tideLineHtml}
                                 </div>
                             </div>
 

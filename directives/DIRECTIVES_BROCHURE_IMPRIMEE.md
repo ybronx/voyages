@@ -41,7 +41,7 @@ Ce document décrit la structure exacte de la brochure imprimable (« Carnet de 
 - **Points pratiques & réservations (`TRIP_WATCHPOINTS`)** : hôtels à confirmer, échéances de paiements, bateaux/excursions à réserver, horaires/marchés, rythme/permutes météo et **matériel à emporter** (ex. jumelles, transats).
 
 ### Pages Jour (`J1` → `Jn`, `min-height: 262mm`) — 1 page par journée
-1. **En-tête du jour** : carré arrondi coloré **`J{n}`**, date + nom du pôle, titre du jour, km/durée et badge *« Interchangeable »* si applicable.
+1. **En-tête du jour** : carré arrondi coloré **`J{n}`**, date + nom du pôle, titre du jour, km/durée, badge *« Interchangeable »* si applicable, et **badge `🌊 Coeff. XX / YY`** pour toutes les étapes côtières concernées par les marées.
 2. **Mosaïque magazine de 3 photos** :
    - 1 grande photo principale **paysage (`height: 60mm`)** avec légende sur dégradé sombre.
    - 2 photos secondaires côte à côte en dessous (**`height: 34mm`** chacune) avec légende.
