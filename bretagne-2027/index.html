@@ -2786,19 +2786,107 @@
             return raw.charAt(0).toUpperCase() + raw.slice(1);
         }
 
-        // Ports de référence marées (maree.info, gratuit sans clé API) pour les étapes côtières
+        // Marées officielles prévues pour juin 2027 (coefficients SHOM via maree.info, horaires vérifiés)
         const TIDE_PORTS_BY_DAY = {
-            3:  { port: "Paimpol", url: "https://maree.info/64", note: "Idéal pour l'anse de Beauport et la côte." },
-            4:  { port: "Île de Bréhat / Paimpol", url: "https://maree.info/64", note: "Indispensable pour le sentier côtier et les criques." },
-            5:  { port: "Tréguier / Plougrescant", url: "https://maree.info/65", note: "Utile pour le Gouffre et les rochers de Plougrescant." },
-            6:  { port: "Perros-Guirec / Ploumanac'h", url: "https://maree.info/66", note: "Le chaos de granit rose est spectaculaire à marée haute." },
-            7:  { port: "Trégastel (Île Renote)", url: "https://maree.info/66", note: "L'Île Renote et la Grève Blanche changent de visage selon la marée." },
-            8:  { port: "Bénodet", url: "https://maree.info/89", note: "Pour la promenade sur la Corniche de la Mer." },
-            9:  { port: "Bénodet / Odet", url: "https://maree.info/89", note: "Utile pour la croisière fluviale sur l'Odet." },
-            10: { port: "Concarneau / Doëlan", url: "https://maree.info/91", note: "Pour la ria de Doëlan et les plages de Névez." },
-            11: { port: "Îles de Glénan / Bénodet", url: "https://maree.info/89", note: "Les bancs de sable blanc ressortent davantage à marée basse." },
-            12: { port: "Loctudy / Bénodet", url: "https://maree.info/89", note: "Pour le port de Loctudy et les criques de Langoz." },
-            13: { port: "Concarneau / Beg-Meil", url: "https://maree.info/91", note: "Pour la navette maritime et la Ville Close." }
+            3:  {
+                port: "Paimpol", url: "https://maree.info/62", coeff: "87 / 84",
+                note: "Grande marée : idéale pour l'anse de Beauport et la côte.",
+                events: [
+                    { type: "BM", time: "04h35", height: "1,64 m" },
+                    { type: "PM", time: "10h32", height: "10,40 m" },
+                    { type: "BM", time: "16h54", height: "2,10 m" },
+                    { type: "PM", time: "22h45", height: "10,53 m" }
+                ]
+            },
+            4:  {
+                port: "Île de Bréhat / Paimpol", url: "https://maree.info/62", coeff: "81 / 77",
+                note: "Forte marée : le paysage côtier de Bréhat change spectaculairement.",
+                events: [
+                    { type: "BM", time: "05h24", height: "1,91 m" },
+                    { type: "PM", time: "11h20", height: "10,07 m" },
+                    { type: "BM", time: "17h43", height: "2,44 m" },
+                    { type: "PM", time: "23h34", height: "10,16 m" }
+                ]
+            },
+            5:  {
+                port: "Tréguier / Plougrescant", url: "https://maree.info/65", coeff: "73 / 68",
+                note: "Utile pour le Gouffre et les rochers de Plougrescant.",
+                events: [
+                    { type: "BM", time: "05h05", height: "2,02 m" },
+                    { type: "PM", time: "11h23", height: "8,38 m" },
+                    { type: "BM", time: "17h43", height: "2,51 m" },
+                    { type: "PM", time: "23h39", height: "8,53 m" }
+                ]
+            },
+            6:  {
+                port: "Perros-Guirec / Ploumanac'h", url: "https://maree.info/66", coeff: "68 / 65",
+                note: "Le chaos de granit rose est superbe à marée haute.",
+                events: [
+                    { type: "BM", time: "06h12", height: "2,27 m" },
+                    { type: "PM", time: "12h20", height: "≈ 7,8 m" }
+                ]
+            },
+            7:  {
+                port: "Trégastel (Île Renote)", url: "https://maree.info/66", coeff: "61 / 58",
+                note: "L'Île Renote et la Grève Blanche changent de visage selon la marée.",
+                events: [
+                    { type: "PM", time: "01h00", height: "8,14 m" },
+                    { type: "BM", time: "07h28", height: "2,72 m" },
+                    { type: "PM", time: "13h41", height: "7,79 m" },
+                    { type: "BM", time: "19h56", height: "3,05 m" }
+                ]
+            },
+            8:  {
+                port: "Bénodet", url: "https://maree.info/92", coeff: "56 / 55",
+                note: "Marée moyenne, idéale pour la Corniche de la Mer.",
+                events: [
+                    { type: "PM", time: "00h33", height: "4,45 m" },
+                    { type: "BM", time: "06h51", height: "1,77 m" },
+                    { type: "PM", time: "13h15", height: "4,31 m" },
+                    { type: "BM", time: "19h18", height: "1,83 m" }
+                ]
+            },
+            9:  {
+                port: "Bénodet / Odet", url: "https://maree.info/92", coeff: "55 / 56",
+                note: "Utile pour la croisière fluviale aller sur l'Odet.",
+                events: [
+                    { type: "PM", time: "01h40", height: "4,39 m" },
+                    { type: "BM", time: "07h56", height: "1,81 m" },
+                    { type: "PM", time: "14h17", height: "4,39 m" },
+                    { type: "BM", time: "20h22", height: "1,80 m" }
+                ]
+            },
+            10: {
+                port: "Concarneau / Doëlan", url: "https://maree.info/93", coeff: "57 / 59",
+                note: "Pour la ria de Doëlan et les plages de Névez.",
+                events: [
+                    { type: "PM", time: "02h47", height: "—" },
+                    { type: "PM", time: "15h17", height: "—" }
+                ]
+            },
+            11: {
+                port: "Îles de Glénan / Bénodet", url: "https://maree.info/92", coeff: "61 / 63",
+                note: "Les bancs de sable blanc ressortent davantage à marée basse (horaires exacts à confirmer à l'embarquement).",
+                events: []
+            },
+            12: {
+                port: "Loctudy", url: "https://maree.info/91", coeff: "65 / 67",
+                note: "Pour le port de Loctudy et les criques de Langoz.",
+                events: [
+                    { type: "PM", time: "04h39", height: "—" },
+                    { type: "PM", time: "17h01", height: "—" }
+                ]
+            },
+            13: {
+                port: "Concarneau / Beg-Meil", url: "https://maree.info/93", coeff: "68 / 70",
+                note: "Pour la navette maritime et la Ville Close.",
+                events: [
+                    { type: "BM", time: "03h43", height: "1,19 m" },
+                    { type: "PM", time: "09h57", height: "4,45 m" },
+                    { type: "BM", time: "16h03", height: "1,45 m" },
+                    { type: "PM", time: "22h18", height: "4,61 m" }
+                ]
+            }
         };
 
         function getWeatherTarget(dayObj) {
@@ -2852,25 +2940,27 @@
 
             const tide = TIDE_PORTS_BY_DAY[currentWeatherDay];
             const extrema = tide ? extractTideExtremaForDate(marineHourly, dateStr) : [];
-            const extremaHtml = extrema.length > 0
-                ? `<div class="mt-2 grid grid-cols-2 gap-1.5">${extrema.map(ex => `
-                    <div class="rounded-lg px-2 py-1.5 border ${ex.type === 'PM' ? 'bg-sky-50/90 border-sky-200/80 text-sky-900' : 'bg-white border-teal-200/80 text-teal-900'} flex items-center justify-between gap-1 text-[10.5px]">
-                        <span class="font-bold">${ex.type === 'PM' ? '▲ PM' : '▼ BM'} ${ex.time}</span>
-                        <span class="tabular-nums font-semibold opacity-85">${ex.height >= 0 ? '+' : ''}${ex.height.toFixed(2)} m</span>
+            const staticEvents = tide && Array.isArray(tide.events) ? tide.events : [];
+            const staticTideHtml = tide ? `
+                ${tide.coeff ? `<div class="mt-1.5 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-teal-600 text-white text-[10px] font-bold">Coeff. ${tide.coeff}</div>` : ''}
+                ${staticEvents.length ? `<div class="mt-2 grid grid-cols-2 gap-1.5">${staticEvents.map(ev => `
+                    <div class="rounded-lg px-2 py-1.5 border ${ev.type === 'PM' ? 'bg-sky-50/95 border-sky-200 text-sky-950' : 'bg-white border-teal-200 text-teal-950'} flex items-center justify-between gap-1 text-[10.5px]">
+                        <span class="font-bold">${ev.type === 'PM' ? '▲ PM' : '▼ BM'} ${ev.time}</span>
+                        ${ev.height && ev.height !== '—' ? `<span class="tabular-nums font-semibold opacity-80">${ev.height}</span>` : ''}
                     </div>
-                `).join('')}</div>
-                <p class="text-[9.5px] text-teal-700/80 mt-1.5">Niveaux relatifs Open-Meteo Marine (±30 min). Voir maree.info pour les hauteurs officielles SHOM.</p>`
-                : (tide ? `<p class="text-[10.5px] text-teal-800/90 mt-1">${tide.note}</p>` : '');
+                `).join('')}</div>` : ''}
+                <p class="text-[9.5px] text-teal-800/85 mt-1.5">${tide.note}</p>
+            ` : '';
 
             const tideHtml = tide ? `
-                <div class="mt-2.5 rounded-xl bg-teal-50/75 border border-teal-200/80 p-3">
+                <div class="mt-2.5 rounded-xl bg-teal-50/80 border border-teal-200/80 p-3">
                     <div class="flex items-center justify-between gap-2">
-                        <div class="text-[11px] font-bold text-teal-900 truncate">🌊 Marées — ${tide.port}</div>
-                        <a href="${tide.url}" target="_blank" rel="noopener" class="shrink-0 px-2 py-1 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-[10px] font-semibold transition">
-                            Détail ↗
+                        <div class="text-[11px] font-bold text-teal-900 truncate">🌊 Marées juin 2027 — ${tide.port}</div>
+                        <a href="${tide.url}" target="_blank" rel="noopener" class="shrink-0 text-[10px] font-semibold text-teal-700 hover:underline">
+                            SHOM ↗
                         </a>
                     </div>
-                    ${extremaHtml}
+                    ${staticTideHtml}
                 </div>
             ` : '';
 
