@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voyages — Carnets interactifs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
+    <!-- En-tête -->
+    <header class="border-b border-white/10 bg-slate-950/80 backdrop-blur sticky top-0 z-20">
+        <div class="max-w-5xl mx-auto px-5 py-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-emerald-500 flex items-center justify-center text-white font-extrabold text-sm shadow-lg">V</span>
+                <div>
+                    <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-none text-white">Voyages</h1>
+                    <p class="text-[11px] text-slate-400 mt-0.5">Carnets de route interactifs • Cartes, photos, audio & brochure</p>
+                </div>
+            </div>
+            <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-slate-300">
+                1 voyage publié
+            </span>
+        </div>
+    </header>
+
+    <!-- Grille des voyages -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-5 py-8 sm:py-12 space-y-8">
+        <div class="space-y-2 max-w-2xl">
+            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-sky-400">Collection personnelle</p>
+            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">Explorez nos road trips</h2>
+            <p class="text-sm text-slate-400 leading-relaxed">
+                Chaque carnet rassemble la carte interactive, les tracés routiers et maritimes, les photos, les hébergements, la présentation animée narrée et la brochure imprimable A4.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Bretagne 2027 -->
+            <a href="bretagne-2027/" class="group block rounded-3xl overflow-hidden bg-slate-900 border border-white/10 hover:border-sky-400/50 shadow-2xl transition duration-300 hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                <div class="relative aspect-[16/10] overflow-hidden bg-slate-800">
+                    <img src="bretagne-2027/photos/galerie/j06_1.jpg" alt="Bretagne — Côte de Granit Rose" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent"></div>
+                    <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
+                        <span class="px-2.5 py-1 rounded-full bg-emerald-500/90 text-slate-950 text-[10.5px] font-extrabold uppercase tracking-wider shadow">Juin 2027</span>
+                        <span class="px-2.5 py-1 rounded-full bg-slate-950/70 backdrop-blur text-white text-[10.5px] font-semibold border border-white/15">France</span>
+                    </div>
+                    <div class="absolute bottom-3.5 left-4 right-4">
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Road Trip Bretagne</h3>
+                        <p class="text-xs text-slate-200/90 mt-0.5">Côte de Granit Rose, Île de Bréhat, Finistère Sud & Châteaux</p>
+                    </div>
+                </div>
+                <div class="p-4 sm:p-5 space-y-3">
+                    <div class="flex flex-wrap items-center gap-2 text-xs text-slate-300 font-semibold">
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10">6 – 20 juin 2027</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10">15 j • 14 nuits</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10">~2 200 km</span>
+                    </div>
+                    <div class="flex items-center justify-between pt-1 text-xs font-bold text-sky-400 group-hover:text-sky-300">
+                        <span>Ouvrir le carnet interactif</span>
+                        <span class="transition-transform group-hover:translate-x-1">→</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Prochain voyage (placeholder discret) -->
+            <div class="rounded-3xl border border-dashed border-white/15 bg-slate-900/40 p-6 flex flex-col items-center justify-center text-center min-h-[260px] space-y-2.5">
+                <div class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-xl">🧭</div>
+                <h3 class="text-base font-bold text-slate-200">Prochain voyage à venir</h3>
+                <p class="text-xs text-slate-500 max-w-xs leading-relaxed">
+                    Prêt à accueillir un nouveau road trip construit à partir du même modèle et des mêmes directives.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="border-t border-white/10 py-5 text-center text-[11px] text-slate-500">
+        Carnets de voyage interactifs • Accessible sur ordinateur, tablette et GSM
+    </footer>
+</body>
+</html>
