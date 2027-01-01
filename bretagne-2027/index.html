@@ -321,8 +321,8 @@
                 <button id="btn-print" type="button" class="py-2.5 px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs font-semibold flex items-center justify-center shadow-sm transition active:scale-[0.99]" title="Imprimer le détail des 15 jours">
                     <i data-lucide="printer" class="w-4 h-4"></i>
                 </button>
-                <button id="btn-play-tour" type="button" class="py-2.5 px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white border border-emerald-700 text-xs font-semibold flex items-center justify-center shadow-sm transition active:scale-[0.99]" title="Lancer la présentation animée du circuit (trajet + photos + hôtels)">
-                    <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                <button id="btn-play-tour" type="button" class="py-2.5 px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-semibold flex items-center justify-center shadow-sm transition active:scale-[0.99]" title="Lancer la présentation animée du circuit (trajet + photos + hôtels)">
+                    <i data-lucide="play" class="w-4 h-4"></i>
                 </button>
             </div>
 
@@ -5281,7 +5281,10 @@
             presSpeed = 1;
             presSpeedBtn.textContent = '1×';
 
-            // Masquer proprement la sidebar et la fiche détail pour laisser toute la carte visible
+            // Masquer proprement la sidebar, l'overlay mobile (flou) et la fiche détail pour laisser la carte nette
+            if (typeof closeMobileSidebar === 'function') closeMobileSidebar();
+            const mapElPres = document.getElementById('map');
+            if (mapElPres) mapElPres.classList.remove('hotel-gallery-blur');
             document.getElementById('sidebar').classList.add('hidden');
             detailCard.classList.add('hidden');
             presOverlay.classList.remove('hidden');
