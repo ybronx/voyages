@@ -4787,6 +4787,31 @@
             }
         }
 
+        function getPresOverviewPadding() {
+            const isMobileLandscape = window.innerHeight <= 540 && window.innerWidth > window.innerHeight;
+            const isMobilePortrait = window.innerWidth < 768 && !isMobileLandscape;
+            if (isMobilePortrait) {
+                return {
+                    pad: 0.06,
+                    paddingTopLeft: [18, 58],
+                    paddingBottomRight: [18, Math.round(window.innerHeight * 0.42)]
+                };
+            }
+            if (isMobileLandscape) {
+                return {
+                    pad: 0.05,
+                    paddingTopLeft: [265, 48],
+                    paddingBottomRight: [20, 64]
+                };
+            }
+            // PC : plan un peu plus rapproché, circuit entier bien visible dans la zone utile
+            return {
+                pad: 0.03,
+                paddingTopLeft: [455, 56],
+                paddingBottomRight: [24, 72]
+            };
+        }
+
         function getPresLeftPad() {
             if (window.innerHeight <= 540 && window.innerWidth > window.innerHeight) return 260;
             return window.innerWidth >= 768 ? 460 : 16;
@@ -5172,9 +5197,10 @@
                     if (dayPolylines[d.day]) dayPolylines[d.day].setStyle({ weight: 3.5, opacity: 0.78 });
                 });
                 map.stop();
-                map.flyToBounds(L.latLngBounds(DAYS_DATA.flatMap(d => d.routeCoords)).pad(0.08), {
-                    paddingTopLeft: [leftPad, 60],
-                    paddingBottomRight: [40, 90],
+                const ov = getPresOverviewPadding();
+                map.flyToBounds(L.latLngBounds(DAYS_DATA.flatMap(d => d.routeCoords)).pad(ov.pad), {
+                    paddingTopLeft: ov.paddingTopLeft,
+                    paddingBottomRight: ov.paddingBottomRight,
                     duration: 2.0,
                     easeLinearity: 0.22
                 });
@@ -5256,9 +5282,10 @@
                     if (dayPolylines[d.day]) dayPolylines[d.day].setStyle({ weight: 3.5, opacity: 0.85 });
                 });
                 map.stop();
-                map.flyToBounds(L.latLngBounds(DAYS_DATA.flatMap(d => d.routeCoords)).pad(0.08), {
-                    paddingTopLeft: [leftPad, 60],
-                    paddingBottomRight: [40, 90],
+                const ov = getPresOverviewPadding();
+                map.flyToBounds(L.latLngBounds(DAYS_DATA.flatMap(d => d.routeCoords)).pad(ov.pad), {
+                    paddingTopLeft: ov.paddingTopLeft,
+                    paddingBottomRight: ov.paddingBottomRight,
                     duration: 2.0,
                     easeLinearity: 0.22
                 });
