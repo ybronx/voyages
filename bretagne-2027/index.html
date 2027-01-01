@@ -1092,38 +1092,40 @@
             {
                 day: 12,
                 dateLabel: "Jeu. 17 juin",
-                title: "Pont-l'Abbé, Loctudy & Eckmühl",
+                title: "Pont-l'Abbé & Île-Tudy",
                 hubId: 4,
-                distance: "~70 km",
-                time: "1h25 – 1h40",
+                distance: "~60 km",
+                time: "1h15 – 1h30",
                 hotelKey: "kastel",
                 interchangeable: true,
                 routeCoords: [
                     HOTELS.kastel.coords,
                     [47.8672, -4.2225], // Pont-l'Abbé
-                    [47.8325, -4.1731], // Loctudy
+                    [47.8427, -4.1670], // Île-Tudy
                     [47.7985, -4.3728], // Phare d'Eckmühl (bonus)
                     HOTELS.kastel.coords
                 ],
                 visits: [
-                    { name: "Pont-l'Abbé", coords: [47.8672, -4.2225], note: "Capitale du Pays Bigouden, grand marché du jeudi et pont habité." },
-                    { name: "Loctudy", coords: [47.8325, -4.1731], note: "Port de pêche réputé pour la langoustine." },
+                    { name: "Pont-l'Abbé", coords: [47.8672, -4.2225], note: "Capitale du Pays Bigouden, grand marché du jeudi (8h30–14h30) et pont habité." },
+                    { name: "Île-Tudy", coords: [47.8427, -4.1670], parking: { name: "Parking plage du Sillon (gratuit)", coords: [47.8442, -4.1722], note: "Ou plage du Téven, à quelques min à pied du village." }, note: "Tour à pied de l'ancienne presqu'île : dunes, ruelles blanches et vue sur Loctudy (option : bac « Le P'tit Bac », 5 min)." },
                     { name: "Phare d'Eckmühl (bonus)", coords: [47.7985, -4.3728], note: "Panorama à 360° (307 marches) face à l'Atlantique.", isBonus: true }
                 ],
                 schedule: [
-                    { time: "09h30", type: "drive", label: "Route vers Pont-l'Abbé", detail: "25 min depuis Bénodet." },
-                    { time: "10h00", type: "visit", label: "Pont-l'Abbé & Musée Bigouden", detail: "Découverte du pont habité, du château et des coiffes (1h30)." },
-                    { time: "12h00", type: "food", label: "Déjeuner au port de Loctudy", detail: "Dégustation de langoustines (« demoiselles de Loctudy »)." },
-                    { time: "14h00", type: "visit", label: "Sentier côtier de Loctudy / Langoz", detail: "Balade tranquille entre plages et petites criques (1h30)." },
-                    { time: "16h00", type: "visit", label: "Option : Phare d'Eckmühl (Penmarc'h)", detail: "Prolongation à 20 min pour une vue panoramique à 360°." },
-                    { time: "17h45", type: "hotel", label: "Retour à Bénodet", detail: "Dernière soirée en Bretagne avant le retour." }
+                    { time: "09h15", type: "drive", label: "Route vers Pont-l'Abbé", detail: "Environ 25 min depuis Bénodet." },
+                    { time: "09h45", type: "visit", label: "Grand marché de Pont-l'Abbé", detail: "Marché du jeudi (8h30–14h30), pont habité et château." },
+                    { time: "12h00", type: "food", label: "Déjeuner à Pont-l'Abbé ou à l'Île-Tudy", detail: "Pause face à l'estuaire ou sur le port." },
+                    { time: "13h30", type: "drive", label: "Court trajet vers l'Île-Tudy", detail: "Environ 10 min. Se garer gratuitement plage du Sillon ou plage du Téven." },
+                    { time: "13h45", type: "visit", label: "Tour à pied de l'Île-Tudy", detail: "Cordon dunaire, plage de sable blanc, ruelles de pêcheurs et vue sur la tourelle de la Perdrix (1h30–2h)." },
+                    { time: "15h30", type: "boat", label: "Option : « Le P'tit Bac » vers Loctudy", detail: "Traversée piétonne de 5 min (~2 € à bord, toutes les ~30 min en juin) pour flâner sur le port." },
+                    { time: "16h30", type: "visit", label: "Option : Phare d'Eckmühl (Penmarc'h)", detail: "Prolongation à ~25 min pour une vue panoramique à 360°." },
+                    { time: "17h45", type: "hotel", label: "Retour à Bénodet", detail: "Environ 25 min depuis l'Île-Tudy." }
                 ],
                 suggestions: [
                     "Grand marché traditionnel de Pont-l'Abbé ce jeudi matin (8h30–14h30) !",
-                    "Le phare d'Eckmühl offre un panorama spectaculaire par temps clair (307 marches).",
-                    "Idéal pour acheter les derniers souvenirs gastronomiques bretons.",
-                    "En soirée (J8 ou J12), prendre le « P'tit Bac » à pied depuis Bénodet vers Sainte-Marine pour une balade ou un dîner face au port.",
-                    "Option bateau supplémentaire : le passeur maritime entre Loctudy et l'Île-Tudy (5 min)."
+                    "Meilleurs parkings gratuits à l'Île-Tudy : plage du Sillon ou plage du Téven (proches à pied de la Place de la Cale).",
+                    "Option sans voiture : « Le P'tit Bac » relie l'Île-Tudy à Loctudy en 5 min (~2 €/adulte, billet à bord).",
+                    "Marée (coeff 65/67) : grande plage dégagée dès 13h45, puis estuaire plein d'eau vers la PM de 17h01.",
+                    "Le phare d'Eckmühl reste en option bonus (307 marches) par temps clair."
                 ]
             },
             {
@@ -2790,7 +2792,7 @@
         const TIDE_PORTS_BY_DAY = {
             3:  {
                 port: "Paimpol", url: "https://maree.info/62", coeff: "87 / 84",
-                note: "Grande marée : idéale pour l'anse de Beauport et la côte.",
+                note: "Deux spectacles : port plein à la PM (10h32) et immense baie lunaire / bateaux échoués vers la BM (16h54) à Beauport.",
                 events: [
                     { type: "BM", time: "04h35", height: "1,64 m" },
                     { type: "PM", time: "10h32", height: "10,40 m" },
@@ -2800,7 +2802,7 @@
             },
             4:  {
                 port: "Île de Bréhat / Paimpol", url: "https://maree.info/62", coeff: "81 / 77",
-                note: "Forte marée : le paysage côtier de Bréhat change spectaculairement.",
+                note: "Forte marée : criques remplies vers 11h20, puis rochers roses et passages découvrants l'après-midi vers 17h43.",
                 events: [
                     { type: "BM", time: "05h24", height: "1,91 m" },
                     { type: "PM", time: "11h20", height: "10,07 m" },
@@ -2810,7 +2812,7 @@
             },
             5:  {
                 port: "Tréguier / Plougrescant", url: "https://maree.info/65", coeff: "73 / 68",
-                note: "Utile pour le Gouffre et les rochers de Plougrescant.",
+                note: "Superbe paysage lunaire d'îlots reliés à marée basse l'après-midi (BM 17h43) ; mer haute à 11h23.",
                 events: [
                     { type: "BM", time: "05h05", height: "2,02 m" },
                     { type: "PM", time: "11h23", height: "8,38 m" },
@@ -2820,7 +2822,7 @@
             },
             6:  {
                 port: "Perros-Guirec / Ploumanac'h", url: "https://maree.info/66", coeff: "68 / 65",
-                note: "Le chaos de granit rose est superbe à marée haute.",
+                note: "Mer au pied du phare de Mean Ruz vers la PM de 12h20 ; chaos de granit dégagé en fin d'après-midi.",
                 events: [
                     { type: "BM", time: "06h12", height: "2,27 m" },
                     { type: "PM", time: "12h20", height: "≈ 7,8 m" }
@@ -2828,7 +2830,7 @@
             },
             7:  {
                 port: "Trégastel (Île Renote)", url: "https://maree.info/66", coeff: "61 / 58",
-                note: "L'Île Renote et la Grève Blanche changent de visage selon la marée.",
+                note: "Effet « île » vers la PM (13h41), puis grandes plages et rochers découverts en fin d'après-midi.",
                 events: [
                     { type: "PM", time: "01h00", height: "8,14 m" },
                     { type: "BM", time: "07h28", height: "2,72 m" },
@@ -2848,7 +2850,7 @@
             },
             9:  {
                 port: "Bénodet / Odet", url: "https://maree.info/92", coeff: "55 / 56",
-                note: "Utile pour la croisière fluviale aller sur l'Odet.",
+                note: "Marée montante douce le matin : navigation fluide sur l'Odet vers Quimper.",
                 events: [
                     { type: "PM", time: "01h40", height: "4,39 m" },
                     { type: "BM", time: "07h56", height: "1,81 m" },
@@ -2858,7 +2860,7 @@
             },
             10: {
                 port: "Concarneau / Doëlan", url: "https://maree.info/93", coeff: "57 / 59",
-                note: "Pour la ria de Doëlan et les plages de Névez.",
+                note: "Ria de Doëlan pleine d'eau vers la PM de 15h17, reflets superbes des deux phares.",
                 events: [
                     { type: "PM", time: "02h47", height: "—" },
                     { type: "PM", time: "15h17", height: "—" }
@@ -2866,12 +2868,12 @@
             },
             11: {
                 port: "Îles de Glénan / Bénodet", url: "https://maree.info/92", coeff: "61 / 63",
-                note: "Les bancs de sable blanc ressortent davantage à marée basse (horaires exacts à confirmer à l'embarquement).",
+                note: "Les bancs de sable blanc ressortent davantage à marée basse / mi-marée (horaires exacts à confirmer à l'embarquement).",
                 events: []
             },
             12: {
-                port: "Loctudy", url: "https://maree.info/91", coeff: "65 / 67",
-                note: "Pour le port de Loctudy et les criques de Langoz.",
+                port: "Île-Tudy / Loctudy", url: "https://maree.info/91", coeff: "65 / 67",
+                note: "Grande plage dégagée dès 13h45, puis estuaire et port pleins d'eau vers la PM de 17h01.",
                 events: [
                     { type: "PM", time: "04h39", height: "—" },
                     { type: "PM", time: "17h01", height: "—" }
@@ -2879,7 +2881,7 @@
             },
             13: {
                 port: "Concarneau / Beg-Meil", url: "https://maree.info/93", coeff: "68 / 70",
-                note: "Pour la navette maritime et la Ville Close.",
+                note: "Remparts baignés d'eau à la PM (09h57), puis estran et bateaux échoués vers la BM (16h03).",
                 events: [
                     { type: "BM", time: "03h43", height: "1,19 m" },
                     { type: "PM", time: "09h57", height: "4,45 m" },
@@ -4352,8 +4354,8 @@
             ],
             day_12: [
                 "Ce jeudi matin, cap sur le Pays Bigouden et le grand marché traditionnel de Pont-l'Abbé autour de son pont habité.",
-                "L'après-midi, ambiance maritime au port de pêche de Loctudy.",
-                "Et en bonus, la vue panoramique depuis le phare d'Eckmühl face à l'Atlantique."
+                "L'après-midi, nous faisons le tour à pied de l'Île-Tudy, entre dunes, ruelles blanches et vue sur Loctudy accessible en option par le petit bac.",
+                "Et en bonus, la vue panoramique depuis le phare d'Eckmühl face à l'Atlantique, puis retour au camping."
             ],
             day_13: [
                 "En ce vendredi, pour notre dernière journée sur la côte finistérienne, nous rejoignons l'embarcadère de Beg-Meil en voiture.",
