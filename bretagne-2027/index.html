@@ -201,6 +201,60 @@
             70%  { box-shadow: 0 0 0 18px rgba(225, 29, 72, 0); }
             100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
         }
+
+        /* Adaptation mobile / GSM de la présentation animée */
+        @media (max-width: 767px) and (orientation: portrait) {
+            #presentation-overlay {
+                padding: 10px 10px 12px 10px;
+                gap: 8px;
+            }
+            #pres-card-wrap {
+                margin-top: auto !important;
+                margin-bottom: 6px !important;
+                margin-left: 0 !important;
+                max-width: 100% !important;
+            }
+            #pres-card {
+                border-radius: 18px;
+            }
+            #pres-photo-stage {
+                aspect-ratio: 16 / 9;
+                max-height: 29vh;
+            }
+            #pres-card-body,
+            #pres-subtitle-wrap {
+                display: none !important;
+            }
+            #pres-photo-caption {
+                font-size: 12px;
+            }
+        }
+        @media (max-height: 540px) and (orientation: landscape) {
+            #presentation-overlay {
+                padding: 8px 10px;
+                gap: 6px;
+            }
+            #pres-card-wrap {
+                margin-top: auto !important;
+                margin-bottom: auto !important;
+                margin-left: 0 !important;
+                max-width: 245px !important;
+            }
+            #pres-card {
+                border-radius: 16px;
+            }
+            #pres-photo-stage {
+                aspect-ratio: 16 / 10;
+                max-height: 56vh;
+            }
+            #pres-card-body,
+            #pres-subtitle-wrap {
+                display: none !important;
+            }
+            #pres-photo-caption {
+                font-size: 11px;
+            }
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 h-screen w-screen overflow-hidden flex flex-col md:flex-row">
@@ -3050,6 +3104,11 @@
             if (!dayObj) return;
             const hub = getHub(dayObj.hubId);
 
+            // Sur GSM, ouvrir automatiquement le volet de gauche pour afficher le détail de l'étape cliquée
+            if (window.innerWidth < 768 && (typeof presActive === 'undefined' || !presActive) && typeof openMobileSidebar === 'function') {
+                openMobileSidebar();
+            }
+
             // Masque les stats globales pour donner toute la hauteur au jour déplié
             const sidebarStats = document.getElementById('sidebar-stats');
             if (sidebarStats) sidebarStats.classList.add('hidden');
@@ -4729,14 +4788,18 @@
         }
 
         function getPresLeftPad() {
-            return window.innerWidth >= 640 ? 460 : 20;
+            if (window.innerHeight <= 540 && window.innerWidth > window.innerHeight) return 260;
+            return window.innerWidth >= 768 ? 460 : 16;
         }
 
         function shiftPresCoord(coord, zoom) {
+            const isMobileLandscape = window.innerHeight <= 540 && window.innerWidth > window.innerHeight;
+            const isMobilePortrait = window.innerWidth < 768 && !isMobileLandscape;
             const leftPad = getPresLeftPad();
-            const offsetX = window.innerWidth >= 640 ? Math.round(leftPad * 0.45) : 0;
+            const offsetX = isMobileLandscape ? 125 : (isMobilePortrait ? 0 : Math.round(leftPad * 0.45));
+            const offsetY = isMobilePortrait ? Math.round(window.innerHeight * 0.16) : 0;
             const pt = map.project(coord, zoom);
-            return map.unproject(L.point(pt.x - offsetX, pt.y), zoom);
+            return map.unproject(L.point(pt.x - offsetX, pt.y + offsetY), zoom);
         }
 
         function easeInOutSmooth(t) {
